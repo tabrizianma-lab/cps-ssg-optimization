@@ -100,11 +100,11 @@ The script writes `ssg_computational_results.xlsx` and the legacy figure files t
   School of Industrial Engineering, College of Engineering, University of Tehran, Tehran, Iran  
   Email: `ma.tabrizian@ut.ac.ir`
   
-  Department of Industrial Engineering, Sharif University of Technology, Tehran, Iran
+  Department of Industrial Engineering, Sharif University of Technology, Tehran, Iran  
   Email: `ma.tabrizian.04@sharif.edu`
 
 * **Mahya Omidifar**  
-  School of Industrial Engineering, College of Engineering, University of Tehran, Tehran, Iran
+  School of Industrial Engineering, College of Engineering, University of Tehran, Tehran, Iran  
   Email: `mahya.omidi.far@ut.ac.ir`
 
 * **Dr. Jalal Delaram** *(Corresponding Author)*  
