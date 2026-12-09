@@ -139,7 +139,7 @@ def solve_ssg_milp(assets_df, controls_df, B_def, b_att, Big_M=2.0):
     # x: [0 : n_K]                          binary defender control deployment
     # lmbda: [n_K]                          continuous >= 0 (dual multiplier of attacker budget)
     # mu: [n_K + 1 : n_K + 1 + n_I]         continuous >= 0 (dual multipliers of y_i <= 1)
-    # y: [n_K + 1 + n_I : n_K + 1 + 2*n_I]  continuous in [0, 1] (attacker shares y_i*)
+    # y: [n_K + 1 + n_I : n_K + 1 + 2*n_I]  continuous in [0, 1] (normalized attacker effort y_i* per asset)
     # z_mu: [n_K + 1 + 2*n_I : n_K + 1 + 3*n_I]        binary disjunctions (mu slackness)
     # z_dual: [n_K + 1 + 3*n_I : n_K + 1 + 4*n_I]      binary disjunctions (dual slackness)
     # z_lmbda: [n_K + 1 + 4*n_I]            binary disjunction (lambda slackness)
@@ -152,7 +152,7 @@ def solve_ssg_milp(assets_df, controls_df, B_def, b_att, Big_M=2.0):
     idx_z_lmbda = idx_z_dual + n_I
     n_vars = idx_z_lmbda + 1
 
-    # Objective: Minimize b_att * lmbda + sum(mu_i)  (dual objective == attacker damage)
+    # Objective: Minimize b_att * lmbda + sum(mu_i)  (dual objective equals the model-based risk score)
     c = np.zeros(n_vars)
     c[idx_lmbda] = b_att
     c[idx_mu:idx_mu + n_I] = 1.0
@@ -295,7 +295,7 @@ def solve_ssg_milp(assets_df, controls_df, B_def, b_att, Big_M=2.0):
 
     sol = res.x
     damage = res.fun
-    # Retrieve solver relative MIP gap; None if unexposed by backend interface
+    # Read the solver-reported gap, if available; the legacy export can fall back to the requested tolerance or zero.
     res_gap = getattr(res, 'mip_gap', None)
     if res_gap is None and hasattr(res, 'status') and res.status == 0:
         res_gap = solver_options.get('mip_rel_gap', 1e-4)
@@ -527,10 +527,9 @@ def render_manuscript_figures(pareto_df, heatmap_df, big_m_df, shift_df):
     plt.close()
 
     # Figure 3: Big-M Sensitivity
-    # NOTE (v40 fix): the right y-axis is pinned to the standard physical damage
-    # range [2.5, 3.5]. Without this, solver numerical noise of order 1e-12 in the
-    # objective would rescale the axis and appear as an artificial fluctuation;
-    # with the fixed scale the solution is visibly invariant across M in [1.5, 1000].
+    # Fixed objective-axis limits keep tiny numerical differences from dominating the plot.
+    # Agreement at the displayed precision does not imply identical solutions.
+
     fig, ax1 = plt.subplots(figsize=(8, 5))
     color = 'tab:blue'
     ax1.set_xlabel('Big-$M$ Penalty Parameter (Log Scale)', fontsize=10)
@@ -545,7 +544,7 @@ def render_manuscript_figures(pareto_df, heatmap_df, big_m_df, shift_df):
     ax2.set_ylabel('Calculated System Damage', color=color, fontsize=10)
     ax2.plot(big_m_df['Big_M'], big_m_df['Expected_Damage'], color=color, marker='o', linestyle='--', linewidth=1.5)
     ax2.tick_params(axis='y', labelcolor=color)
-    ax2.set_ylim(2.5, 3.5)  # FIXED physical scale: suppresses 1e-12 numerical-noise artifacts
+    ax2.set_ylim(2.5, 3.5)  #  Fixed display range for the model-based risk score
     # Force plain numerical formatting on axes to eliminate offset notation (+2.884e0)
     ax1.ticklabel_format(style='plain', useOffset=False, axis='y')
     ax2.ticklabel_format(style='plain', useOffset=False, axis='y')
@@ -558,8 +557,8 @@ def render_manuscript_figures(pareto_df, heatmap_df, big_m_df, shift_df):
     plt.close()
 
     # Figure 4: Target Shifting
-    # NOTE (v40 fix): y-axis relabeled to reflect that y_i* is the attacker's
-    # equilibrium infiltration share on each asset (not a stochastic probability).
+    # y_i* is normalized effort on each asset, not a probability or a share of a fixed total.
+    # The legacy plot label below is retained unchanged.
     plt.figure(figsize=(10, 5.5))
     assets = shift_df.index.tolist()
     x = np.arange(len(assets))
