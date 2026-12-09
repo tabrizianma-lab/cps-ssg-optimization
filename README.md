@@ -4,12 +4,7 @@
 [![Python: 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Optimization: HiGHS](https://img.shields.io/badge/Solver-HiGHS%20%28SciPy%2Fhighspy%29-green.svg)](https://highs.dev/)
 
-This repository contains the complete computational reproduction suite and empirical dataset for the paper:
-
-> **"Optimal Resource Allocation in Cyber-Physical Systems via Strong-Duality Bilevel Stackelberg Security Games"**  
-> *Mohammad Amin Tabrizian, Mahya Omidifar, and Jalal Delaram*  
-
----
+This repository contains code and parameterized benchmark data for the manuscript “Bilevel Stackelberg Game for Optimal Cyber-Physical Security Investment in Process Control Networks.”
 
 ## 1. Overview and Theoretical Framework
 
