@@ -29,8 +29,8 @@ Cyber-Physical Systems (CPS) and Industrial Control Systems (ICS) face increasin
 
 ### Core Mathematical Methodology
 1. **Bilevel Stackelberg Security Game (SSG):** Modeled as a leader-follower non-cooperative game where the defender selects binary security investments $x_j \in \{0, 1\}$ from NIST SP 800-53 controls, and the attacker allocates normalized effort $y_i \in [0, 1]$ across assets subject to an effort budget.
-2. **Strong Duality Reformulation:** The lower-level continuous follower problem is strictly linear and bounded, allowing exact transformation into the upper-level program via its dual formulation and Strong Duality theorem.
-3. **Big-$M$ Linearization:** Non-linear complementary slackness conditions are linearized via exact disjunctive Big-$M$ constraints, converting the bilevel model into a single-level Mixed-Integer Linear Program (MILP).
+2. **Strong Duality Reformulation:**  For fixed defender decisions, the follower solves a feasible, bounded linear program. Strong duality relates the primal and dual optimal objective values.
+3. **Big-$M$ Linearization:** The MILP uses disjunctive Big-$M$ constraints to encode complementarity. Equivalence requires valid bounds for the quantities in those constraints. The reported sensitivity comparison covers only the tested nominal budget pair.
 4. **Solver setting:** The script requests a relative MIP gap tolerance of $10^{-4}$. This setting is not an achieved gap. If the solver interface does not return a gap, the legacy script can record the requested tolerance or zero as a fallback. Without the original solver records, these entries cannot be verified as achieved gaps.
 
 ---
@@ -55,7 +55,7 @@ cps-ssg-optimization/
 
 ### File Inventory Details
 * **`run_experiments_v40.py`**:Legacy experiment script that reads the benchmark workbook, builds and solves the MILP, and exports numerical results and plots.
-* **`cps_stc4.xlsx`**: Parameterized ten-asset Tennessee Eastman Process (TEP)-inspired benchmark with 35 asset-specific deployment options mapped to 18 distinct NIST SP 800-53 Rev. 5 control identifiers.
+* **`cps_stc4.xlsx`**: Parameterized ten-asset Tennessee Eastman Process (TEP)-inspired benchmark with 35 asset-specific deployment options mapped to 18 distinct NIST SP 800-53 Rev. 5 control identifiers. The Game_Parameters sheet retains legacy notes in cells D4:E5. The attacker budget limits weighted effort, not the number of targeted assets, and the saved Big-M sensitivity results apply only to the tested nominal budget pair.
 * **`ssg_computational_results.xlsx`**: Saved benchmark outputs, not original solver logs. The exact link between the saved workbook and the historical run environment has not been established.
   * `Pareto_and_Benchmarks`: Model-based risk scores for tested defender budgets from 0 to 600, heuristic comparisons, and recorded solver fields. `Solve_Time_Sec` measures the MILP solver call, not the full workflow.
   * `Bilevel_Heatmap`: Model-based risk scores across tested defender and attacker budget pairs.
