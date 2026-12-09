@@ -1,4 +1,4 @@
-# Optimal Resource Allocation in Cyber-Physical Systems via Strong-Duality Bilevel Stackelberg Security Games
+# Bilevel Stackelberg Game for Optimal Cyber-Physical Security Investment in Process Control Networks
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python: 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
