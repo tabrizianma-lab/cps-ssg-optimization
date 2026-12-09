@@ -96,6 +96,7 @@ The script writes `ssg_computational_results.xlsx` and the legacy figure files t
 ## 6. Contact & Authorship
 
 * **Mohammad Amin Tabrizian**  *(First Author)*
+  
   School of Industrial Engineering, College of Engineering, University of Tehran, Tehran, Iran  
   Email: `ma.tabrizian@ut.ac.ir`
   
