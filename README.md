@@ -1,7 +1,6 @@
 # Bilevel Stackelberg Game for Optimal Cyber-Physical Security Investment in Process Control Networks
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python: 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Optimization: HiGHS](https://img.shields.io/badge/Solver-HiGHS%20via%20SciPy-green.svg)](https://highs.dev/)
 
 This repository contains code and parameterized benchmark data for the manuscript “Bilevel Stackelberg Game for Optimal Cyber-Physical Security Investment in Process Control Networks.”
@@ -13,7 +12,7 @@ Cyber-Physical Systems (CPS) and Industrial Control Systems (ICS) face increasin
 ```
                       +---------------------------------------+
                       |       LEADER (System Defender)        |
-                      |   Minimizes Defender Loss / Regret   |
+                      |       Minimizes Model-Based Risk      |
                       |    Subject to: Budget Constraint B    |
                       |       Decisions: x_j in {0, 1}        |
                       +-------------------+-------------------+
@@ -24,97 +23,73 @@ Cyber-Physical Systems (CPS) and Industrial Control Systems (ICS) face increasin
                       +-------------------+-------------------+
                       |      FOLLOWER (Strategic Attacker)    |
                       |     Maximizes Attack Utility U_A      |
-                      |    Decisions: continuous w_i >= 0     |
+                      |        Decisions: 0 <= y_i <= 1       |
                       +-------------------+-------------------+
 ```
 
 ### Core Mathematical Methodology
-1. **Bilevel Stackelberg Security Game (SSG):** Modeled as a leader-follower non-cooperative game where the defender selects binary security investments $x_j \in \{0, 1\}$ from NIST SP 800-53 controls, and the attacker chooses continuous resource/target allocations $w_i \ge 0$.
+1. **Bilevel Stackelberg Security Game (SSG):** Modeled as a leader-follower non-cooperative game where the defender selects binary security investments $x_j \in \{0, 1\}$ from NIST SP 800-53 controls, and the attacker allocates normalized effort $y_i \in [0, 1]$ across assets subject to an effort budget.
 2. **Strong Duality Reformulation:** The lower-level continuous follower problem is strictly linear and bounded, allowing exact transformation into the upper-level program via its dual formulation and Strong Duality theorem.
 3. **Big-$M$ Linearization:** Non-linear complementary slackness conditions are linearized via exact disjunctive Big-$M$ constraints, converting the bilevel model into a single-level Mixed-Integer Linear Program (MILP).
-4. **Deterministic Convergence:** The solver was configured with a relative MIP gap tolerance of $\le 10^{-4}$ . Achieved MIP gaps were not retained for the reported runs.
+4. **Solver setting:** The script requests a relative MIP gap tolerance of $10^{-4}$. This setting is not an achieved gap. If the solver interface does not return a gap, the legacy script can record the requested tolerance or zero as a fallback. Without the original solver records, these entries cannot be verified as achieved gaps.
 
 ---
 
 ## 2. Repository Structure (Flat Single-Root Directory)
 
-All replication scripts, empirical datasets, and analytical outputs are maintained in a clean, unified root structure:
+The repository contains the experiment script, parameterized benchmark inputs, saved numerical results, and archived figures:
 
 ```
 cps-ssg-optimization/
 ├── README.md                       # Complete documentation and reproduction guide
 ├── LICENSE                         # MIT License
 ├── run_experiments_v40.py          # Complete optimization engine & experiment driver
-├── cps_stc4.xlsx                   # Empirical dataset: 10 physical assets, 35 NIST controls
-├── ssg_computational_results.xlsx  # Raw numerical results (Pareto, Big-M, benchmarks)
-├── Figure_1_Pareto_Front.png       # Publication Figure 1: SSG vs. CVSS vs. Greedy Pareto frontier
-├── Figure_2_Budget_Heatmap.png      # Publication Figure 2: Control allocation heatmap across budgets
-├── Figure_3_BigM_Analysis.png      # Publication Figure 3: Big-M sensitivity and tightness analysis
-└── Figure_4_Target_Shifting.png    # Publication Figure 4: Attacker target shift under defense
+├── cps_stc4.xlsx                   # Parameterized TEP-inspired benchmark inputs
+├── ssg_computational_results.xlsx  # Saved benchmark results
+├── Figure_1_Pareto_Front.png       # Archived comparison across defender budgets
+├── Figure_2_Budget_Heatmap.png     # Archived risk scores across budget pairs
+├── Figure_3_BigM_Analysis.png      # Archived Big-M sensitivity plot
+├── Figure_3_BigM_Analysis.pdf      # PDF version of the archived Big-M plot
+└── Figure_4_Target_Shifting.png    # Archived normalized effort by asset
 ```
 
 ### File Inventory Details
-* **`run_experiments_v40.py`**: Standalone, deterministic Python script executing the full experimental pipeline (Data validation $\to$ MILP construction $\to$ HiGHS solution $\to$ Excel/Figure exports).
+* **`run_experiments_v40.py`**:Legacy experiment script that reads the benchmark workbook, builds and solves the MILP, and exports numerical results and plots.
 * **`cps_stc4.xlsx`**: Parameterized ten-asset Tennessee Eastman Process (TEP)-inspired benchmark with 35 asset-specific deployment options mapped to 18 distinct NIST SP 800-53 Rev. 5 control identifiers.
-* **`ssg_computational_results.xlsx`**: Four structured sheets containing all numerical records:
-  * `Pareto_and_Benchmarks`: Budgets $B \in [100, 1200]$, objective values, runtimes, and baseline comparisons.
-  * `Bilevel_Heatmap`: Control selection frequencies across budget tiers.
-  * `Big_M_Sensitivity`: Solver stability across penalty values $M \in [10^1, 10^7]$.
-  * `Target_Shifting`: Attacker resource reallocation dynamics across assets.
-* **`Figure_1` to `Figure_4`**: Vector-quality 300 DPI publication figures corresponding directly to the manuscript.
+* **`ssg_computational_results.xlsx`**: Saved benchmark outputs, not original solver logs. The exact link between the saved workbook and the historical run environment has not been established.
+  * `Pareto_and_Benchmarks`: Model-based risk scores for tested defender budgets from 0 to 600, heuristic comparisons, and recorded solver fields. `Solve_Time_Sec` measures the MILP solver call, not the full workflow.
+  * `Bilevel_Heatmap`: Model-based risk scores across tested defender and attacker budget pairs.
+  * `Big_M_Sensitivity`: Objective scores and recorded solver-call times for the tested Big-M values at the nominal budget pair.
+  * `Target_Shifting`: Solver-returned normalized effort by asset. These values are not attack probabilities and need not sum to one.
+* **Archived figures:** These plots retain legacy labels and differ from the revised manuscript figures. Labels such as “Expected Post-Attack Damage” refer to model-based risk scores, not calibrated losses. “Solution Invariance” should be read only as objective-score agreement to the reported precision for the tested nominal configuration.
 
 ---
 
 ## 3. System Requirements & Installation
 
-The optimization suite is lightweight and requires **Python 3.9+** (fully verified up to Python 3.12/3.14).
+The exact Python and package versions used for the saved historical runs have not been verified. A supported Python-version range has not been established.
 
-### Dependencies
-* `numpy` (>= 1.22)
-* `pandas` (>= 1.4)
-* `openpyxl` (>= 3.0)
-* `scipy` (>= 1.9, provides native `scipy.optimize.milp` with HiGHS backend)
-* `matplotlib` (>= 3.5)
-* `highspy` (optional, for standalone HiGHS direct C++ bindings)
+### Dependencies and installation
 
-### Installation Command
-Install all required dependencies with a single command:
+Install the dependencies with `python -m pip install numpy pandas openpyxl "scipy>=1.9" matplotlib`.
 
-```bash
-pip install numpy pandas openpyxl scipy matplotlib highspy
-```
+The script calls `scipy.optimize.milp`, which uses HiGHS through SciPy. A separate `highspy` installation is not required.
 
 ---
 
 ## 4. Execution and Replication
 
-To execute all experiments, reproduce the exact numerical tables, and generate the publication-ready figures, run:
+To run the benchmark, copy `run_experiments_v40.py` and `cps_stc4.xlsx` into a separate working directory. From that directory, run `python run_experiments_v40.py`.
 
-```bash
-python run_experiments_v40.py
-```
-
-### Execution Details:
-* Outputs generated/verified automatically in the current directory:
-  * `ssg_computational_results.xlsx` (updated raw tables)
-  * `Figure_1_Pareto_Front.png`
-  * `Figure_2_Budget_Heatmap.png`
-  * `Figure_3_BigM_Analysis.png`
-  * `Figure_4_Target_Shifting.png`
+The script writes `ssg_computational_results.xlsx` and the legacy figure files to the current working directory and can overwrite existing files with those names. Keep the archived workbook unchanged. A fresh run need not reproduce historical runtimes or the same solver-returned allocations.
 
 ---
 
 ## 5. Reported Benchmark Outputs
 
-
-| Metric / Dimension | Reported Result | Empirical Verification Point 
-| :--- | :--- | :--- |
-| **Pareto Frontier Range** | Defender Loss $\in [2.109210, 3.038567]$ | Evaluated across budgets $B = 100$ to $1200$ |
-| **CVSS Benchmark Advantage** | **+24.35%** Improvement | SSG formulation vs. CVSS-severity heuristic |
-| **Greedy Heuristic Advantage**| **+19.50%** Improvement | SSG formulation vs. Knapsack/Greedy allocation |
-| **Computational Solve Time** | **$\le 1.731\text{ s}$** (Max at $B=600$) | Median solve time: $\sim 0.005\text{ s}$; worst-case: $1.731\text{ s}$ |
-| **MIP Optimality Gap** | **$\le 10^{-4}$ ($0.01\%$)** | HiGHS relative convergence tolerance reached |
-| **Big-$M$ Invariance** | Stable for $M \in [10^2, 10^5]$ | Objective value strictly invariant; dual tightness confirmed |
+- The tested defender budgets range from 0 to 600. The saved MILP risk scores range from 2.109210 to 3.038567.
+- At a defender budget of 600, the saved MILP risk score is 2.109210, 24.35% below the implemented CVSS-ranked heuristic and 19.50% below the implemented greedy heuristic.
+- At the nominal defender budget of 120 and attacker budget of 50, the saved objective scores for Big-M values of 1.5, 2, 5, 10, 50, 100, 500, and 1000 all round to 2.884420. This agreement does not establish general numerical robustness or identical solutions.
 
 ---
 
