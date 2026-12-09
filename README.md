@@ -118,24 +118,7 @@ python run_experiments_v40.py
 
 ---
 
-## 6. BibTeX Citation
-
-If you use this codebase, model formulation, or dataset in your research, please cite:
-
-```bibtex
-@article{tabrizian2026optimal,
-  title     = {Optimal Resource Allocation in Cyber-Physical Systems via Strong-Duality Bilevel Stackelberg Security Games},
-  author    = {Tabrizian, Mohammad Amin and Omidifar, Mahya and Delaram, Jalal},
-  journal   = {International Journal of Information Security},
-  year      = {2026},
-  publisher = {Springer},
-  note      = {Submitted / Under Review}
-}
-```
-
----
-
-## 7. Contact & Authorship
+## 6. Contact & Authorship
 
 * **Mohammad Amin Tabrizian**  
   School of Industrial Engineering, College of Engineering, University of Tehran, Tehran, Iran  
@@ -150,6 +133,6 @@ If you use this codebase, model formulation, or dataset in your research, please
 
 ---
 
-## 8. License
+## 7. License
 
 This project is licensed under the terms of the **MIT License**. See the [LICENSE](LICENSE) file for details.
