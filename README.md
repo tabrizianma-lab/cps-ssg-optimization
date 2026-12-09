@@ -32,7 +32,7 @@ Cyber-Physical Systems (CPS) and Industrial Control Systems (ICS) face increasin
 1. **Bilevel Stackelberg Security Game (SSG):** Modeled as a leader-follower non-cooperative game where the defender selects binary security investments $x_j \in \{0, 1\}$ from NIST SP 800-53 controls, and the attacker chooses continuous resource/target allocations $w_i \ge 0$.
 2. **Strong Duality Reformulation:** The lower-level continuous follower problem is strictly linear and bounded, allowing exact transformation into the upper-level program via its dual formulation and Strong Duality theorem.
 3. **Big-$M$ Linearization:** Non-linear complementary slackness conditions are linearized via exact disjunctive Big-$M$ constraints, converting the bilevel model into a single-level Mixed-Integer Linear Program (MILP).
-4. **Deterministic Convergence:** Solved to global optimality with an explicit relative MIP gap tolerance $\le 10^{-4}$ using the state-of-the-art open-source HiGHS interior-point/simplex branch-and-cut solver.
+4. **Deterministic Convergence:** The solver was configured with a relative MIP gap tolerance of $\le 10^{-4}$ . Achieved MIP gaps were not retained for the reported runs.
 
 ---
 
