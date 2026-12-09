@@ -8,7 +8,6 @@ This repository contains the complete computational reproduction suite and empir
 
 > **"Optimal Resource Allocation in Cyber-Physical Systems via Strong-Duality Bilevel Stackelberg Security Games"**  
 > *Mohammad Amin Tabrizian, Mahya Omidifar, and Jalal Delaram*  
-> Submitted to the *International Journal of Information Security* (IJIS), Springer.
 
 ---
 
