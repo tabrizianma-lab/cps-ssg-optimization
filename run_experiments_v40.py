@@ -10,7 +10,7 @@
 
 """
 Optimal Defensive Resource Allocation in Cyber-Physical Systems via Stackelberg Security Games
-Engine: SciPy MILP (HiGHS Backend) - High Performance & Python 3.14 Compatible
+Engine: SciPy MILP (HiGHS Backend) 
 """
 
 import os
