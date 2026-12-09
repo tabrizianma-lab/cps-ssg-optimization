@@ -105,18 +105,17 @@ python run_experiments_v40.py
 
 ---
 
-## 5. Core Empirical Verification Points
+## 5. Reported Benchmark Outputs
 
-The artifact guarantees deterministic reproduction of the findings reported in the article:
 
-| Metric / Dimension | Reported Result | Empirical Verification Point | Status |
-| :--- | :--- | :--- | :--- |
-| **Pareto Frontier Range** | Defender Loss $\in [2.109210, 3.038567]$ | Evaluated across budgets $B = 100$ to $1200$ | **Verified Exact** |
-| **CVSS Benchmark Advantage** | **+24.35%** Improvement | SSG formulation vs. CVSS-severity heuristic | **Verified Exact** |
-| **Greedy Heuristic Advantage**| **+19.50%** Improvement | SSG formulation vs. Knapsack/Greedy allocation | **Verified Exact** |
-| **Computational Solve Time** | **$\le 1.731\text{ s}$** (Max at $B=600$) | Median solve time: $\sim 0.005\text{ s}$; worst-case: $1.731\text{ s}$ | **Verified Exact** |
-| **MIP Optimality Gap** | **$\le 10^{-4}$ ($0.01\%$)** | HiGHS relative convergence tolerance reached | **Verified Exact** |
-| **Big-$M$ Invariance** | Stable for $M \in [10^2, 10^5]$ | Objective value strictly invariant; dual tightness confirmed | **Verified Exact** |
+| Metric / Dimension | Reported Result | Empirical Verification Point 
+| :--- | :--- | :--- |
+| **Pareto Frontier Range** | Defender Loss $\in [2.109210, 3.038567]$ | Evaluated across budgets $B = 100$ to $1200$ |
+| **CVSS Benchmark Advantage** | **+24.35%** Improvement | SSG formulation vs. CVSS-severity heuristic |
+| **Greedy Heuristic Advantage**| **+19.50%** Improvement | SSG formulation vs. Knapsack/Greedy allocation |
+| **Computational Solve Time** | **$\le 1.731\text{ s}$** (Max at $B=600$) | Median solve time: $\sim 0.005\text{ s}$; worst-case: $1.731\text{ s}$ |
+| **MIP Optimality Gap** | **$\le 10^{-4}$ ($0.01\%$)** | HiGHS relative convergence tolerance reached |
+| **Big-$M$ Invariance** | Stable for $M \in [10^2, 10^5]$ | Objective value strictly invariant; dual tightness confirmed |
 
 ---
 
