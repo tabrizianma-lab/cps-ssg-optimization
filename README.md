@@ -95,7 +95,6 @@ python run_experiments_v40.py
 ```
 
 ### Execution Details:
-* Execution time: typically under 5 seconds total runtime for the complete experiment suite on standard commodity hardware.
 * Outputs generated/verified automatically in the current directory:
   * `ssg_computational_results.xlsx` (updated raw tables)
   * `Figure_1_Pareto_Front.png`
