@@ -4,22 +4,13 @@
   Repository: https://github.com/tabrizianma-lab/cps-ssg-optimization
   License: MIT
 
-  ENVIRONMENT DESCRIPTION (v40, pinned for reproducibility)
-  ---------------------------------------------------------
-  - Python 3.12+ (tested on CPython 3.12; compatible with 3.10-3.14)
-  - numpy == 2.x            (deterministic BLAS-independent reductions)
-  - pandas >= 2.1
-  - scipy >= 1.11 (MILP via scipy.optimize.milp, HiGHS backend >= 1.7)
-  - matplotlib >= 3.8
-  - Random seeds pinned: np.random.seed(40); PYTHONHASHSEED=40
-    (the model itself is fully deterministic: pure MILP, no stochastic elements;
-     seeds are set defensively so any auxiliary sampling is reproducible)
-  - Solver: HiGHS with mip_rel_gap = 1e-4 (relative MIP gap tolerance), time_limit = 300 s
+  The exact software environment used for the archived runs has not been verified.
+  See README.md for installation instructions and reproducibility limitations.
 """
 
 """
 Optimal Defensive Resource Allocation in Cyber-Physical Systems via Stackelberg Security Games
-Engine: Native SciPy MILP (HiGHS Backend) - High Performance & Python 3.14 Compatible
+Engine: SciPy MILP (HiGHS Backend) - High Performance & Python 3.14 Compatible
 """
 
 import os
