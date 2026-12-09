@@ -55,7 +55,7 @@ cps-ssg-optimization/
 
 ### File Inventory Details
 * **`run_experiments_v40.py`**: Standalone, deterministic Python script executing the full experimental pipeline (Data validation $\to$ MILP construction $\to$ HiGHS solution $\to$ Excel/Figure exports).
-* **`cps_stc4.xlsx`**: Parameterized empirical dataset based on the Tennessee Eastman Process (TEP) benchmark comprising 10 critical assets (reactors, separators, strippers, compressors, pumps), 35 NIST SP 800-53 Rev. 5 security controls, CVSS v3.1 base metrics, deployment costs, and asset impact weights.
+* **`cps_stc4.xlsx`**: Parameterized ten-asset Tennessee Eastman Process (TEP)-inspired benchmark with 35 asset-specific deployment options mapped to 18 distinct NIST SP 800-53 Rev. 5 control identifiers.
 * **`ssg_computational_results.xlsx`**: Four structured sheets containing all numerical records:
   * `Pareto_and_Benchmarks`: Budgets $B \in [100, 1200]$, objective values, runtimes, and baseline comparisons.
   * `Bilevel_Heatmap`: Control selection frequencies across budget tiers.
